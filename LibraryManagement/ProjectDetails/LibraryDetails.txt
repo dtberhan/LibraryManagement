@@ -1,0 +1,106 @@
+﻿Tables
+
+1. Student
+	int StudentId
+	string FirstName
+	string LastName
+	string Email
+	string Mobile
+	string Street
+	string City
+	string State
+	boolean Active
+	string Description
+
+2. Books
+	int BookId				One-to-Many BooksList
+	string Title
+	string Type	
+	string Importance (REG/IMP)
+	int Quantity
+	int LimitToSell
+	boolean Available
+
+3. BooksList
+	int BookId     
+	int BookListId
+	decimal Price
+	string Status (In,Out,Sold)
+	string Source (Purchase, Donation ...etc)
+
+4. BookBorrow
+	int BorrowId
+	int BookListId
+	int StudentId
+	Date BorrowDate
+	Date ReturnExpected
+	Date ReturnDate
+	boolean isStudentLetter
+
+5. Penality
+	int PenalityId
+	decimal AmountPerDay
+	decimal MaxPending
+	decimal MaxPolice
+
+6. StudentPenality
+	int StudentPenalityId
+	int BorrowId
+	decimal Amount
+
+7. RegisterBooksImportance
+	int RegisterId
+	int BookListId
+	int StudentId
+	Date Registered
+	boolean Status
+
+8. Employee
+	int EmployeeId
+	string FirstName
+	string LastName
+	string Email
+	string Mobile
+	string Street
+	string City
+	string State
+	string Department
+	boolean Active
+
+9. Department
+	int DepId
+	string Name
+
+9. User
+	int EmployeeId
+	string UserName
+	string Password
+
+You should be able to 
+	1. Create Borrowing and Returning forms
+	2. Payments Form
+	3. Create Menu
+	4. Add, Update , Search and Delete (CRUD)
+	5. Display full name from the ID given
+	6. Implement security from not unconciously manipulate data
+	7. Disable fields which should not be edited
+
+	On Borrowing Books
+	1. Validate the student ID when borrowing before the record is added
+	2. Check first if the student has already four books with him. And hence should not allow adding data.
+	3. Check first if the student has unpaid penality And hence should not allow adding data.
+	4. Append the data after validating
+	5. Update the field Status in BooksList
+	6. Update the field Available in Books
+
+	On Return
+	1. Check if the student has to pay for delay
+	2. Append data in the Penality table
+	3. Update the field Status in the bookList for return
+	
+	During Payment
+	1. Search for student in Penality
+	2. Verify payment
+	3. Add Student information to Penality table
+	4. Update Student information
+	
